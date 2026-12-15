@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\GW}{\mathsf{GW}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.6em}
+\title[Harmonic measure on Galton--Watson trees]{The dimension of harmonic measure on Galton--Watson trees increases strictly with the bias}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 60J80; Secondary 05C81, 28A78, 60K37}
+\keywords{Galton--Watson tree, biased random walk, harmonic measure, Hausdorff dimension}
+\begin{document}
+\begin{abstract}
+Consider the biased random walk on a supercritical Galton--Watson tree conditioned to survive, with offspring number $Z$ of mean $m$. The dimension of its harmonic measure is finite exactly when $\E\log(1+Z)<\infty$. In that case it is a smooth function of the bias on $(0,m)$, real analytic near zero, with strictly positive derivative on $[0,m)$ unless $Z$ is constant. This answers a question of Lyons, Pemantle and Peres. Leaves and infinite mean are allowed. The proof differentiates a stationary average over two trees, and reversing one step of the harmonic ray fixes the sign. For a leafless tree with finite second moment, the difference between $\log m$ and the dimension has a finite quadratic coefficient at the critical bias $m$ exactly when the third moment is finite, and we compute it. Under a finite third moment the second derivative has a strictly negative limit at $m$ for nonconstant $Z$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Take a rooted tree. At a vertex with $k$ children give the edge to the parent weight $\lambda$ and each edge to a child weight one. At the root choose a uniform child. A transient walk converges to a ray. How does the distribution of that ray on the boundary change when the weight $\lambda$ pointing back toward the root increases? We call $\lambda$ the bias.
+
+Let the tree be a Galton--Watson tree. Write $Z$ for the offspring number, finite almost surely, and $m=\E Z>1$, possibly infinite. Condition the tree to survive. Write $\nu_\lambda$ for the conditional distribution of the limiting ray given the tree. This is the harmonic measure. Two rays that agree for exactly $n$ edges are at distance $e^{-n}$, and $[\xi|_n]$ is the set of rays that agree with the ray $\xi$ on its first $n$ edges. At $\lambda=0$ we use the uniform choice among children with infinite descent. This convention matters only in the presence of leaves.
+
+Lyons, Pemantle and Peres asked the following~\cite[Section~3, Question~3.4]{open}.
+\begin{quote}
+For $0\le\lambda<m$, is $\dim(\lambda,T)$ for a Galton--Watson tree $T$ monotonic nondecreasing in the parameter $\lambda$? Is it strictly increasing?
+\end{quote}
+Here $\dim(\lambda,T)$ is the Hausdorff dimension of $\nu_\lambda$. It is almost surely the same for all trees $T$, and we write $d(\lambda)$ for it. The question is posed in~\cite{open} for a nonconstant offspring number with finite mean and $\Pr(Z=0)=0$.
+
+\begin{theorem}\label{main}
+At each fixed $0\le\lambda<m$, for almost every surviving tree and $\nu_\lambda$-almost every ray $\xi$,
+\[
+          \lim_{n\to\infty}-n^{-1}\log\nu_\lambda([\xi|_n])=d(\lambda),
+\]
+where the deterministic limit is the Hausdorff dimension of $\nu_\lambda$. It is finite if and only if $\E\log(1+Z)<\infty$.
+
+Under this moment condition $d$ is smooth on $(0,m)$ and real analytic near zero. If $Z$ is nonconstant, then $d'(\lambda)>0$ for $0\le\lambda<m$, with a right derivative at zero. If $Z=k$ almost surely, then $d\equiv\log k$. When $m=\infty$ and the logarithmic moment is finite, $d(\lambda)\to\infty$ as $\lambda\to\infty$.
+\end{theorem}
+
+In words, under the moment condition the dimension grows strictly with the bias, unless every vertex has the same number of children, and then it does not depend on the bias. The moment condition holds whenever $m<\infty$. So the theorem answers both parts of Question~3.4. The dimension is nondecreasing, and it is strictly increasing exactly when $Z$ is nonconstant. In the setting of~\cite{open} it is strictly increasing. The theorem also allows leaves and infinite mean. If $\E\log(1+Z)=\infty$, which requires $m=\infty$, then $d(\lambda)=\infty$ at every $\lambda\ge0$.
+
+\subsection*{What was known}
+The ergodic approach is due to Lyons, Pemantle and Peres~\cite{LPP}. Lin~\cite{Lin} and Rousselin~\cite{Rou} obtained the stationary formula used below. For leafless trees of finite mean and nonconstant $Z$, Lin proved $d(\lambda)>d(0)$ for $0<\lambda<m$. The derivative at small bias was obtained in~\cite{small}.
+
+The question concerns the exit distribution. The speed of the walk is a different quantity and a separate problem. Lyons, Pemantle and Peres ask whether the speed is monotonic nonincreasing in $\lambda$~\cite[Section~2, Question~2.1]{open}. For leafless trees with finite mean this question is answered in two preprints of 2026~\cite{Kor,AM}; Schwarzfischer~\cite{Sch} proves that the speed is strictly decreasing on $(0,m)$ when $Z\ge4$ almost surely. A\"id\'ekon~\cite{Aid} gave a formula for the speed, and Bowditch and Tokushige~\cite{BT} proved that it is analytic in the bias. We do not study the speed here.
+
+\subsection*{The idea of the proof}
+Theorem~\ref{main} is proved in Sections~\ref{ray} to~\ref{analytic}. The formula of Lin and Rousselin writes $d(\lambda)$ as an average of one function $F$ over a pair of independent trees, weighted by an explicit density $W$. We prove it directly in Section~\ref{ray}, since we need it for $m=\infty$. Section~\ref{smooth} shows that the average can be differentiated in $\lambda$ with the trees fixed, at every order and with no power moment of the offspring number. In Section~\ref{sign} stationarity removes the derivative of $F$, and $d'$ becomes a covariance of $F$ with the logarithmic derivative of $W$. The escape of a tree is the probability that the walk never returns to the parent of its root. The logarithmic derivative of $W$ involves the response of the escape of each tree to the bias, which is a sum along harmonic paths. Reversing one step of the harmonic ray shows that this response is negatively correlated with every increasing function of the escape (Lemma~\ref{cov}). What remains is a covariance of two increasing functions. It is bounded below by a conditional variance, and this variance is positive unless the escape is constant. Section~\ref{analytic} proves analyticity near zero by a contraction that survives for complex bias.
+
+\subsection*{The critical bias}
+Section~\ref{critical} describes $d$ as $\lambda\uparrow m$ when $m<\infty$. The statements are in terms of the offspring number $N$ of the tree of vertices with infinite descent, defined at the end of this introduction. If $\E N^2<\infty$, then $d$ extends continuously by $d(m)=\log m$, the extension has left derivative zero, and $d'(\lambda)\to0$ (Theorems~\ref{heavy} and~\ref{interior}). If $\E N^3<\infty$, then $\log m-d(\lambda)=C_*(m-\lambda)^2+o((m-\lambda)^2)$ with an explicit constant $C_*$, which is positive for nonconstant $N$. Moreover $d'(\lambda)=2C_*(m-\lambda)+o(m-\lambda)$ and $d''(\lambda)\to-2C_*$ (Theorems~\ref{deficit}, \ref{slope} and~\ref{curvature}). If $\E N^2<\infty$ and $\E N^3=\infty$, then $\log m-d(\lambda)$ divided by $(m-\lambda)^2$ tends to infinity (Theorem~\ref{heavy}).
+
+Throughout, $C$, $C_h$, $C_j$, $C_I$ and $C_p$ denote positive constants that may change from line to line. The constant $C_*$ of Theorem~\ref{deficit} and the function $C(v)$ of Section~\ref{sign} are fixed.
+
+\subsection*{Removing finite branches}
+Finite branches do not affect the limiting ray, so we erase them. Let $\theta$ be the survival probability. The tree of vertices with infinite descent has offspring law
+\[
+                  N\ \stackrel{\rm law}=\ (B\mid B>0),
+       \qquad B\mid Z\sim{\rm Bin}(Z,\theta).
+\]
+Indeed survival of the child trees is independent given $Z$, and the surviving subtrees are conditionally independent copies of the original tree conditioned to survive. Thus $\Pr(B>0)=\theta$ and $\E N=m$. We have $\E\log N<\infty$ exactly when $\E\log(1+Z)<\infty$, by $B\le Z$ and $\Pr(B\ge k\theta/2\mid Z=k)\ge1-e^{-k\theta/8}$. If $\theta<1$, some $k\ge2$ has positive probability and then $N$ takes both values one and two with positive probability. For $\lambda>0$ all excursions into finite branches return almost surely. Erasing them leaves exactly the biased walk on the surviving tree and preserves its limiting ray and boundary metric. Henceforth $\GW$ denotes this leafless law. We may assume $N$ nonconstant, the case of constant $N$ being immediate.
+
+\section{The tree seen from a harmonic ray}\label{ray}
+The dimension is the mean entropy of one step of the harmonic ray, computed under the law of the tree as seen from that ray. This section finds that law and proves the formula for $d$.
+
+Fix $0<\lambda<m$. Transience follows from Lyons~\cite{Lyons} or, for infinite mean, by keeping the first $\min(N,M)$ children at each vertex with $M$ large enough that their mean exceeds $\lambda$, and using conductance monotonicity. With an extra parent at the root let $b$ be the probability of never hitting it. We call $b$ the escape of the tree and $1-b$ its return. For the escapes $b_i$ of the child trees put
+\[
+ s=\sum_{i=1}^N b_i,\qquad b=g(s)=\frac{s}{\lambda+s},\qquad
+ q_i=\frac{b_i}{s}.
+\]
+The harmonic probability $q_i$ is the probability that the limiting ray passes through child $i$. The recursion and the harmonic probabilities $q_i$ follow by repeating excursions until the first successful exit. Write $P$ for averaging over children with these probabilities. Wiring level $n$ means putting escape one there and using the recursion upwards. The wired probabilities decrease to $b$ and decrease with $\lambda$. The clipped-tree argument gives positive escape simultaneously in every subtree on compact bias intervals by comparison at their upper endpoints. For $\lambda<1$ a single ray gives $b\ge1-\lambda$, and equality would require a never-branching line of unique children, an event of probability zero.
+
+For an independent tree with escape $x$ put
+\[
+ u=1-b,\quad v=1-x,\quad D=\lambda-uv,\quad
+ W=\frac{\lambda bx}{D}=\frac{xs}{\lambda-1+x+s},\quad F=\log(\lambda+s).
+\]
+Since $\lambda>u,v$, we have $D\ge\lambda\max(b,x)$ and $bx\le W\le\min(b,x)$. Give the pair of trees density $W/\E W$ against $\GW\otimes\GW$, and denote this probability by $Q$ and its first marginal by $\pi$.
+
+\begin{lemma}\label{stationary}
+The probability $\pi$ is stationary for $P$. The stationary tree with its marked harmonic ray is ergodic under shifting to the next child. Moreover
+\begin{equation}\label{dimension}
+                          d(\lambda)=\E_Q F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $w(b)=\E_x W(b,x)$ and $S_j$ for a sum of $j$ independent escapes. Starting with $w\,d\GW$ and choosing a harmonic child gives density at a child tree of escape $z$ equal to
+\[
+ z\sum_{k\ge1} k\Pr(N=k)
+       \E\frac{x}{\lambda-1+z+x+S_{k-1}}
+ = z\E\frac{S_N}{\lambda-1+z+S_N}=w(z).
+\]
+The first equality uses exchangeability at each $k$ and Tonelli. The last uses symmetry of $W$ and $g(S_N)$ having the escape law. This proves stationarity.
+
+For a shift-invariant event let $f(T)$ be its conditional probability given the tree. After revealing the first $n$ choices, its conditional probability is $f(T_n)$, where $T_n$ is the current descendant tree. This martingale has constant second moment by stationarity and hence is constant in time. Since every $q_i>0$ and $\pi$ is equivalent to $\GW$, $f$ agrees almost surely with its value at every child. On $\{N\ge2\}$ the first two child trees are independent with law $\GW$, forcing $f$ to be constant. Martingale convergence proves ergodicity.
+
+Since $w\le b$, $\log b$ is integrable under $\pi$. The entropy increment of a chosen child is $-\log q_i=F+\log b-\log b_i$. Its stationary mean equals $\E_Q F$, including the value $+\infty$ since $F$ is bounded below. Apply the ergodic theorem to these increments, using all positive integer truncations in the infinite case. Their sum is minus the logarithm of the cylinder mass. Equivalence transfers the assertion to $\GW$. Cylinders are balls of radius $e^{-n}$, so the local dimension formula gives the Hausdorff dimension. If the local limit is infinite, then for every finite $t>0$, almost every ray eventually satisfies $\nu_\lambda([\xi|_n])\le e^{-nt}$. Restricting to a positive-mass set with a common starting depth gives the Hausdorff dimension lower bound $t$.
+
+It remains to find when $\E_QF$ is finite. Now $F\le \log(\lambda+N)$. Conversely take $c,p>0$ with $\Pr(b\ge c)=p$. Given $N=k$, with probability at least $1-e^{-pk/8}$ we have $s\ge cpk/2$. For large $k$ this gives $b\ge1/2$, $w(b)\ge\E b/2$, and $F\ge\log k+\log(cp/2)$. This proves the exact moment threshold. Also $F>\log\lambda$, giving the claimed divergence at infinite mean.
+\end{proof}
+
+At zero the successive degrees are independent copies of $N$ under the joint law of tree and uniform ray. The same argument gives $d(0)=\E\log N$. We assume this is finite from now on.
+
+\section{Differentiation without a power moment}\label{smooth}
+To differentiate \eqref{dimension} in $\lambda$ we need bounds on every derivative of the escape that are integrable with no power moment of $N$. The derivative at a vertex is a sum over descending paths of products of returns. Such a product is small because a vertex with many children has a small return.
+
+We work with the leafless law. Throughout this section $I=[l,L]\subset(0,m)$.
+Derivatives are taken with the trees fixed. The logarithm of the escape is convenient because its first variation propagates with a return at every step.
+
+\begin{lemma}\label{smoothlemma}
+Almost surely $b$ is smooth on $(0,m)$. For every $j\ge1$ the suprema on $I$ of the absolute values of the $j$th derivatives of $-\log b$ and $F$ have moments of every finite order uniformly conditional on $N=k$. No moment assumption on $N$ is needed.
+\end{lemma}
+\begin{proof}
+First work with finite depth $n$, putting $b_0=1$ at the wired boundary. Use $u_n=1-b_n$, $y_n=-\log b_n$, and write $P_n$ for the harmonic average over children with weights proportional to $b_{n-1}$. Fix $c>0$ so small that $p=\Pr(b(L)\ge c)$ satisfies $\E[N(1-p)^{N-1}]<1$. This is possible by bounded convergence as $p\uparrow1$, since $\Pr(N=1)<1$ and $k2^{1-k}$ is bounded.
+
+For an edge $e$ leading to a given child count its siblings with escape at least $c$ at $L$, denoting their number by $K_e$. Set $V_e=L/(L+cK_e)$. Then $u_n\le V_e$ at its parent, uniformly on $I$ for $n\ge1$. For $h\ge2$ put
+\[
+ a_k(h)=k\E\left[\left(\frac{L}{L+c\,{\rm Bin}(k-1,p)}\right)^h\right],\qquad
+ \rho(h)=\E a_N(h).
+\]
+The $a_k(2)$ are bounded in $k$ by splitting the binomial at half its mean and applying the exponential lower-tail bound. Thus $\rho(h)\to\E[N(1-p)^{N-1}]<1$ as $h\to\infty$. Let $Y$ be any nonnegative function of a subtree with moments of all orders. For $r\ge1$ choose $h\ge\max(2,r)$ with $\rho(h)<1$. For $d\ge1$,
+\begin{equation}\label{branch}
+ \E\left[\sum_{|v|=d} Y(T_v)^h\prod_{e\in[o,v]}V_e^h\,\bigg|\,N=k\right]
+ =a_k(h)\rho(h)^{d-1}\E Y^h .
+\end{equation}
+Here $o$ is the root, $[o,v]$ is the path from $o$ to $v$, and $T_v$ is the subtree of descendants of $v$. Each edge factor uses only siblings of the chosen child and is independent of that child's descendants. Iterate at successive generations. In particular the maximum of $Y(T_v)\prod_e V_e$ over that level has conditional $L^r$ norm bounded by $C_h\rho(h)^{(d-1)/h}$. These maxima are summable almost surely and in every conditional $L^r$ uniformly in $k$.
+
+We record an averaging observation. If $X_i$ are copies of a nonnegative subtree function $X$ with moments of every order, then
+\[
+                   \sup_{n\ge1,\,\lambda\in I} P_n X
+\]
+has moments of every order uniformly conditional on $N=k$. Indeed, except on an event of conditional probability at most $e^{-pk/8}$, at least $pk/2$ child escapes at $L$ exceed or equal $c$. On this event of many good children the average is bounded by $2\sum_i X_i/(cpk)$. On its complement use $\max_i X_i$, Cauchy--Schwarz and $\E[\max_i X_i^{2r}\mid N=k]\le k\E X^{2r}$. Independence between the exceptional event and the $X_i$ is unnecessary.
+
+For each integer $j\ge1$, differentiation gives
+\begin{equation}\label{iterate}
+     y_n^{(j)}=u_n P_n y_{n-1}^{(j)}+R_{n,j}.
+\end{equation}
+To see exactly what enters the remainder, write
+\[
+ A_n=\log\lambda-\log\sum_i e^{-y_{n-1}(T_i)},\qquad
+ y_n=\log(1+e^{A_n}).
+\]
+The first derivative of the last function of $A_n$ is $u_n$ and all its positive-order derivatives are bounded. Differentiating a weighted mean replaces it by the mean of the derivative minus its weighted covariance with $y'_{n-1}$. Consequently $A_n^{(j)}$ consists of $(\log\lambda)^{(j)}$, the term $P_n y_{n-1}^{(j)}$, and a polynomial in weighted means of products of derivatives of orders $1,\ldots,j-1$. These are also the only subtree quantities entering $R_{n,j}$. In particular $R_{n,1}=u_n/\lambda$.
+
+Induct on $j$. The averaging observation and H\"older's inequality show that $Y=\sup_{n,\lambda}|R_{n,j}|$ has all the stated moment bounds once they hold at lower orders. Iterating \eqref{iterate} expresses $y_n^{(j)}$ as a sum of harmonic path averages of remainders times earlier return factors. The term at distance zero is bounded by $Y$, and \eqref{branch} bounds the remaining series uniformly, proving the moment assertion for $y_n^{(j)}$.
+
+These bounds hold in every subtree on a common event of full probability. The functions $y_n$ converge pointwise to $-\log b$ and are bounded by $-\log b(L)$ on $I$. The bounds at all higher orders give compactness in every $C^j(I)$ by Arzel\`a--Ascoli. Uniqueness of the pointwise limit therefore gives convergence there. Finally $F=y+\log\sum_i e^{-y(T_i)}$ for $y=-\log b$. The same differentiation rule and averaging observation give the asserted bounds for $F$. Take a countable exhaustion of $(0,m)$.
+\end{proof}
+
+The next lemma lets us differentiate the numerator and the denominator of \eqref{dimension}. The only new point is the bias $\lambda=1$, where $D$ has no positive lower bound.
+
+\begin{lemma}\label{expect}
+If $\E\log N<\infty$, then $\E W$ and $\E[WF]$ are smooth on $(0,m)$.
+\end{lemma}
+\begin{proof}
+Away from $\lambda=1$, $D$ is bounded below locally, by $\lambda-\lambda^2$ below one and by $\lambda-1$ above one. Near one we use a different estimate. For any prescribed $q>0$ choose $1<L<m$ sufficiently close to one that $\Pr(N=1)<L^{-q}$. Let $X=1/b(L)$ and $H(t)=\Pr(X>t)$. Since $X\le1+L\min_i X_i$ for the independent child copies,
+\[
+  H(1+Lt)\le \E H(t)^N\le[\Pr(N=1)+H(t)]H(t).
+\]
+For all sufficiently large $t$ the bracket is at most some $\delta<L^{-q}$. Iterating at $t_{j+1}=1+Lt_j$ gives $\E X^q<\infty$. The same moment is bounded uniformly conditional on $N=k$ by $X\le1+LX_1$. Since $D\ge\lambda b$, this controls $\sup_I D^{-1}$ for $I$ about one with this upper endpoint.
+
+For each fixed derivative order choose $q$ large enough for the finitely many powers of $D^{-1}$ arising by the quotient rule, for instance $q=2(j+1)$ at order $j$. All derivatives of $b$ have the bounds of Lemma~\ref{smoothlemma} by $b=e^{-y}\le1$. Cauchy--Schwarz and H\"older therefore bound the conditional expected suprema of the order $j$ derivatives of $W$ and $WF$ by $C_j(1+\log k)$, using $|F|\le C_I+\log k$ for the undifferentiated factor. Integration in $k$ and dominated differentiation prove the claim.
+\end{proof}
+
+\section{The sign of the derivative}\label{sign}
+We differentiate \eqref{dimension}. Stationarity removes the derivative of $F$, and $d'$ becomes a covariance under $Q$. One inequality, Lemma~\ref{cov}, shows that part of this covariance has the right sign. The rest is bounded below by a variance.
+
+Put $r=-(\log b)'$, $t=r/u$. Use subscripts $b,x$ to refer to either tree. The recursion gives
+\[
+       t=\lambda^{-1}+P r,\qquad F'=r-P r .
+\]
+Define
+\[
+ A_b=\frac{u(\lambda-v)}{D},\qquad A_x=\frac{v(\lambda-u)}{D}.
+\]
+Then $0<A_b\le u$, $0<A_x\le v$. Differentiating $\log W$ gives $\lambda^{-1}-D^{-1}-A_b t_b-A_x t_x$. By stationarity $\E_Q F'=0$. Writing $\Cov_Q$ and $\Var_Q$ for covariance and variance under $Q$, we get
+\begin{equation}\label{derivative}
+       d'=-\Cov_Q(F,D^{-1}+A_b t_b+A_x t_x).
+\end{equation}
+All terms are integrable, including their products with $F$, by Section~\ref{smooth}, $A_b t_b\le r_b$ and $A_x t_x\le r_x$.
+
+\subsection*{Reversing the step}
+We need one covariance inequality. It concerns a family of weighted laws of a tree. Under each of them $t$ is negatively correlated with every increasing function of the escape. The proof passes from a tree to its harmonic child and then looks back at the parent. For a positive integrable function $h$ of the escape let $\E_h$ denote expectation against $h\,d\GW/\E h$, and $\Cov_h$ the covariance under this law.
+
+\begin{lemma}\label{cov}
+Suppose $h$ is positive and integrable and has the form
+\[
+ h(b)=b(1-b)\int (a+cb)^{-2}\,dM(a,c),
+\]
+with $M$ a positive measure on $a,c\ge0$, $a+c>0$. If $t$ is integrable under this law, then $\Cov_h(G(b),t)\le0$ for every bounded increasing $G$.
+\end{lemma}
+\begin{proof}
+We allow infinite mixing measures. Integrability of $h$ implies $\int(a+c)^{-2}\,dM<\infty$ since $0<b<1$.
+Under the weighted parent law, the joint law of the selected child tree $T_*$ of escape $z$ and the sum $y$ of its siblings' escapes is proportional to
+\[
+ d\GW(T_*)\, z L(z+y)\,d\sigma(y),\qquad
+ \sigma=\sum_{k\ge1} k\Pr(N=k)\mathcal L(S_{k-1}),
+\]
+where $\mathcal L$ denotes law and
+\[
+          L(s)=\frac{h(g(s))}{s}
+             =\lambda\int [a\lambda+(a+c)s]^{-2}\,dM .
+\]
+Indeed $z/(z+y)$ is the probability of choosing that child. The measure $\sigma$ is locally finite since $\int(1+y)^{-2}\,d\sigma<\infty$ by the same binomial bound used for $a_k(2)$ in Section~\ref{smooth}. Thus for each $z>0$ the normalizing integral in $y$ is positive and finite.
+
+The function $L$ is log-convex by H\"older's inequality. For $z_2>z_1$ the ratio $L(z_2+y)/L(z_1+y)$ is increasing in $y$. Hence the conditional law of $y$ increases stochastically in $z$ by the increasing likelihood ratio criterion, or simply by the nonnegative covariance of two increasing functions. It follows that $G_1(z)=\E[G(g(z+y))\mid T_*]$ is increasing. The density of $T_*$ is proportional to $H(z)=z\int L(z+y)\,d\sigma(y)$. Moreover $(1-z)H(z)$ again has the form in the lemma, by taking the image of $\lambda\,dM\,d\sigma$ under
+\[
+                (a,c,y)\longmapsto(a\lambda+(a+c)y,a+c).
+\]
+Its integral is finite by that of $H$.
+
+Let $t_0=1/\lambda$ and $t_{j+1}=1/\lambda+P[(1-b)t_j]$. These increase to $t$. Indeed the residual after iteration is a path average of terminal responses multiplied by the return factors along the path. Equivalently, iterate $r=u/\lambda+u P r$ and apply \eqref{branch} with terminal $Y=r$ to see that its residual vanishes, then use $t=1/\lambda+P r$.
+
+Induct simultaneously over all integrable weights as above. The covariance vanishes for $t_0$. For the next step it equals
+\begin{align*}
+ \Cov_h(G,t_{j+1})
+ &=\Cov_H(G_1,(1-z)t_j)\\
+ &=\E_H[1-z]\,\Cov_{(1-z)H}(G_1,t_j)
+      +\E_{(1-z)H}[t_j]\,\Cov_H(G_1,1-z)\le0 .
+\end{align*}
+The first covariance has the desired sign by induction and the second by opposite monotonicity. All finite iterates are bounded. Passing to the limit gives the lemma.
+\end{proof}
+
+\subsection*{A strictly positive remainder}
+We apply the lemma to the two terms of \eqref{derivative} that contain $t$. Let $Q_b,Q_x$ be $Q$ reweighted by $A_b,A_x$ and normalized. The first marginal under $Q_b$ has the form in Lemma~\ref{cov}, with mixing measure the image of $\lambda x(\lambda-v)\,d\GW(T')$ under $(a,c)=(\lambda-v,v)$. Since $F=\log\lambda-\log u$ increases with $b$, the lemma gives $\Cov_{Q_b}(F,t_b)\le0$. Under $Q_x$, given the second tree, the law of $b$ is proportional to $b(\lambda-u)D^{-2}$ times the escape law. The mixed derivative of $-2\log D$ with respect to $b,x$ is $2\lambda/D^2>0$. Thus the conditional expectation of any bounded increasing function of $b$ increases with $x$. Apply the lemma to the second tree and this conditional expectation. In both applications truncate $F$ first and pass to the limit using the integrability following \eqref{derivative}. We obtain $\Cov_{Q_x}(F,t_x)\le0$ as well.
+
+Set $\mu=\E_{Q_b}t_b=\E_{Q_x}t_x$ by symmetry. Expanding each weighted covariance in \eqref{derivative} gives
+\[
+ d'\ge \Cov_Q(\log u,J),\qquad
+ J=\frac{1+\mu[\lambda(u+v)-2uv]}{\lambda-uv}.
+\]
+With $\mu$ fixed,
+\[
+                 D^2\partial_u J=C(v)=v+\mu\lambda(\lambda-2v+v^2).
+\]
+For $\lambda\ge1$ this is positive. For $\lambda<1$ all returns are at most $\lambda$, whence the iteration for $t$ gives $\mu\le1/[\lambda(1-\lambda)]$. At the two endpoints of this interval for $\mu$ the expression is $v$ and $(1-v)(\lambda-v)/(1-\lambda)$, both positive. Thus $J$ increases strictly in each argument.
+
+Given $v$, the law of $u$ under $Q$ increases stochastically in $v$, since the likelihood ratio for $v_2>v_1$ is proportional to $(\lambda-uv_1)/(\lambda-uv_2)$. Consequently the conditional means of $\log u$ and $J$ have nonnegative covariance. Compare two conditionally independent copies $u,u'$ given $v$. The slope of $\log u$ is at least one and the slope of $J$ is at least $C(v)/\lambda^2$. The conditional covariance identity therefore yields
+\begin{equation}\label{lower}
+ d'(\lambda)\ge\lambda^{-2}\E_Q[C(v)\Var_Q(u\mid v)]>0 .
+\end{equation}
+For precision, first replace $\log u$ by $\max(\log u,-M)$ in the conditional covariance argument. The left covariance converges by integrability of $(1+|\log u|)J$ under $Q$, and the conditional difference products increase to their limits. Strictness follows because the conditional law is equivalent to the original return law. A constant escape $b_0>0$ would give $N=\lambda/(1-b_0)$ almost surely.
+
+\subsection*{A bound from two offspring values}
+The bound \eqref{lower} can be made explicit. For any two distinct values $i<j$ with probabilities $p_i,p_j>0$, write $a=\E b$. Then
+\begin{equation}\label{two}
+ d'\ge \frac{p_i p_j\,ij(j-i)^2 a^4}{(\lambda+i)^3(\lambda+j)^3}
+ \begin{cases}
+ \lambda-1/4,&\lambda\ge1,\\
+ p_j\lambda(1-\lambda)^2/(j+1),&\lambda<1.
+ \end{cases}
+\end{equation}
+Indeed the first tree given the second has density at least $b$, since $W\ge bx$ and $W\le x$. Use the two orders of the pair $(i,j)$ in the conditional variance in \eqref{lower}. For independent sums $S_i,S_j$ each escape is at least $S_k/(\lambda+k)$ and the absolute difference of the returns is at least $\lambda|S_i-S_j|/[(\lambda+i)(\lambda+j)]$. Moreover
+\[
+           \E[S_iS_j(S_i-S_j)^2]\ge ij(j-i)^2 a^4.
+\]
+Indeed, weighting each sum by its size replaces one summand by a size-biased escape and leaves the others unchanged, so the difference of the weighted means is $(j-i)a$. Apply Jensen's inequality. For $\lambda\ge1$, $\mu\ge1/\lambda$ gives $C(v)\ge\lambda-v+v^2\ge\lambda-1/4$. Below one, on the event that the second tree has $j\ge2$ children,
+\[
+     \frac{\lambda}{\lambda+j}\le v\le \frac{\lambda}{\lambda+j(1-\lambda)} .
+\]
+Both endpoints of the affine comparison for $C(v)$ are then at least $\lambda(1-\lambda)/(j+1)$. The event has $Q$-probability at least $p_j(1-\lambda)$ since the second marginal density dominates $x$. This proves \eqref{two}.
+
+
+\section{Analyticity at small bias}\label{analytic}
+When the bias is below the smallest offspring number, the escape of every tree is bounded below by the same constant. The escape recursion is then a contraction, uniformly over all trees, and it remains a contraction for complex bias near the real axis.
+
+Put $k_0=\min\{k:\Pr(N=k)>0\}$. We show real analyticity on $[0,k_0)$. Fix $0\le\lambda_0<L<k_0$. Comparison with the regular $k_0$-ary tree gives $1\ge b(\lambda)\ge1-L/k_0$ for $0\le\lambda\le L$. On the space of bounded vertex functions with the supremum norm use the simultaneous update
+\[
+       y\longmapsto \log\left(1+\frac{\lambda}{\sum_i e^{-y_i}}\right)
+\]
+at each parent. On the real box $0\le y_i\le-\log(1-L/k_0)$ the update preserves the box and has derivative row sum at most $L/k_0<1$.
+
+Center a small complex supremum ball at the fixed point $-\log b(\lambda_0)$ on all subtrees. If the radius is $\epsilon$ and $|\lambda-\lambda_0|\le\epsilon$, each sum $s$ differs from its real central value by a relative $O(\epsilon)$ uniformly in the number of children. The logarithms can be taken on their principal branches and the absolute derivative row sum is
+\[
+         \left|\frac{\lambda}{\lambda+s}\right|
+         \frac{\sum_i |e^{-y_i}|}{|s|}\le L/k_0+O(\epsilon)<1
+\]
+for small enough $\epsilon$. Shrinking the parameter disk further makes the image of the center sufficiently close to itself for the ball to be preserved. Iteration gives uniform convergence of analytic coordinates to analytic escapes. For real nonnegative parameters near $\lambda_0$ the iterates from the center also lie in the real box and hence converge to the true solution.
+
+In this disk $W=bx/(1-uv/\lambda)$ stays analytic and bounded, since $uv/\lambda=\lambda/[(\lambda+s)(\lambda+s')]$ with $s'$ the second tree sum, of modulus strictly below one at the center uniformly in both trees. Also $|F|\le C+\log N$. Thus the expectations in \eqref{dimension} are analytic and the denominator is nonzero near the center. At zero $W=1$ and $F=\log N$. Writing $\alpha=\E[1/N]$, we have $b'(0)=-1/N$, $\E F'(0)=0$, and $\E[W'(0)\mid N]=-\alpha-(1-\alpha)/N$. Hence
+\[
+             d'(0)=-(1-\alpha)\Cov(\log N,1/N)>0 .
+\]
+This proves Theorem~\ref{main}.
+
+\section{The dimension deficit at the critical bias}\label{critical}
+As $\lambda\uparrow m$ the escape tends to zero. Divided by its mean, it converges to the limit $M$ of the normalized generation sizes. Expanding \eqref{dimension} in the small escape gives $d$ near $m$. We call $\log m-d(\lambda)$ the dimension deficit. In this section $m<\infty$. A letter introduced in this section has the meaning given here, also when an earlier section used it for something else.
+
+For the first result of this section suppose $\E N^3<\infty$. Write $f_j=\E[N(N-1)\cdots(N-j+1)]$ and set
+\[
+            A=\frac{f_2}{m^2-m},\qquad
+            B=\frac{3f_2 A+f_3}{m^3-m}.
+\]
+\begin{theorem}\label{deficit}
+As $\lambda\uparrow m$,
+\[
+ \log m-d(\lambda)=
+ \left(\frac12+\frac1{m-1}\right)
+ \frac{B-A^2}{m^2 A^2}(m-\lambda)^2+o((m-\lambda)^2).
+\]
+The coefficient is strictly positive for nonconstant $N$. In particular, the continuous extension at $m$ has left derivative zero.
+\end{theorem}
+
+\begin{proof}
+Put $a=\E b$, $X=b/a$. We first prove
+\begin{equation}\label{moments}
+        \E X^2\to A,\qquad \E X^3\to B.
+\end{equation}
+Indeed $\lambda b\le s$ and independence of the child trees give
+\[
+ (\lambda^2-m)\E X^2\le f_2,\qquad
+ (\lambda^3-m)\E X^3\le 3f_2\E X^2+f_3.
+\]
+These give the upper limits. To see the reverse inequalities, let $Z_n$ be the size of generation $n$, and $M_n=Z_n/m^n$. For fixed $n$,
+\[
+ X\le \lambda^{-n}\sum_{|v|=n} X(T_v).
+\]
+The difference tends to zero in $L^1$ since its mean is $(m/\lambda)^n-1$. The sum with its prefactor has conditional mean $Z_n/\lambda^n$ given the first $n$ generations, and expected conditional variance at most $C m^n/\lambda^{2n}$. Thus $\limsup_{\lambda\uparrow m}\E|X-M_n|\le C^{1/2}m^{-n/2}$. The martingale $M_n$ has bounded third moments. In fact its second and third moments satisfy
+\[
+ m^2\E M_{n+1}^2=m\E M_n^2+f_2,\qquad
+ m^3\E M_{n+1}^3=m\E M_n^3+3f_2\E M_n^2+f_3.
+\]
+Consequently $M_n$ converges in $L^3$ to $M$ with second and third moments $A,B$, and $X\to M$ in $L^1$. Fatou's lemma along almost surely convergent subsequences proves \eqref{moments}. Also $B-A^2$ is the variance of $M$ under the law with density $M$. The branching identity gives $\Pr(M=0)=\E[\Pr(M=0)^N]$. This probability is zero because $\E M=1$, $N\ge1$ and $\Pr(N>1)>0$. Thus $B-A^2>0$ for nonconstant $N$, since $A=1+\Var(N)/(m^2-m)>1$.
+
+Tilt one tree by $X$ and denote its law by $R$. Write $U=s/\lambda=b/(1-b)$ and $\delta=m-\lambda$. The identity $s=\lambda b+bs$ gives
+\[
+ \E_R U=\frac{\delta}{\lambda},\qquad
+ \E_R U^3=\frac{\E[bs^3]}{a\lambda^3}
+ \le\frac{\E s^3-\lambda^3\E b^3}{a\lambda^3}=o(a^2).
+\]
+Indeed $\E s^3/a^3=m\E X^3+3f_2\E X^2+f_3\to m^3 B$. Also $a\le\E_R b\le\delta/\lambda$, so $a\to0$. From $0\le U^2-b^2\le2U^3$ we obtain $\E_R U^2=Ba^2+o(a^2)$. Since $0\le U-b\le U^2$, $\delta/\lambda\sim Aa$.
+
+Under $R\otimes R$ let $U'$ be the second copy. The law $Q$ is obtained by reweighting and normalizing with
+\[
+ H=\frac{\lambda-1}{\lambda-(1+U)^{-1}(1+U')^{-1}}
+   =1-\frac{U+U'}{\lambda-1}+O((U+U')^2).
+\]
+Here and below the Taylor remainders are uniform for nonnegative arguments and $\lambda$ near $m>1$. Since $F=\log\lambda+\log(1+U)$, expansion of the quotient gives
+\[
+ d(\lambda)=\log\lambda+\E_R U-\tfrac12\E_R U^2
+              -\frac{\Var_R U}{\lambda-1}+o(a^2).
+\]
+Indeed the covariance of $\log(1+U)$ with $H$ equals $-\Var_R(U)/(\lambda-1)+o(a^2)$ by independence and the third moment bound, and $\E H=1+O(a)$ under the product law. Subtracting from $\log m=\log\lambda+\log(1+\E_R U)$ gives the result since $\Var_R U\sim(B-A^2)a^2$ in the nonconstant case. For constant $N$ both sides of the deficit formula vanish.
+\end{proof}
+
+The next theorem needs only a second moment. It shows that the quadratic rate of Theorem~\ref{deficit} fails without a third moment.
+
+\begin{theorem}\label{heavy}
+Suppose $\E N^2<\infty$. The extension $d(m)=\log m$ has left derivative zero. If also $\E N^3=\infty$, then
+\[
+             \lim_{\lambda\uparrow m}
+                 \frac{\log m-d(\lambda)}{(m-\lambda)^2}=+\infty .
+\]
+\end{theorem}
+\begin{proof}
+Retain the notation of Theorem~\ref{deficit}. The proofs of $X\to M$ in $L^1$ and $\E X^2\to A$ require only the second moment, using $L^2$ convergence for the martingale. Now
+\[
+ \E_R(U-b)=\frac{\E[b^2s]}{\lambda a}
+ \le\frac{\E[bs^2]}{\lambda^2a}
+ \le\frac{\E s^2-\lambda^2\E b^2}{\lambda^2 a}=o(a)
+\]
+since $\E s^2/a^2\to mA+f_2=m^2A$. Thus $c=\E_R U=\delta/\lambda\sim Aa$. The inequalities $0\le U-\log(1+U)\le U-b$ and $0\le1-H\le C(b+x)$ show that both the logarithm error and the effect of reweighting are $o(a)$. Indeed under the product law
+\[
+ \E[(1-H)\log(1+U)]\le C\big(\E_R[Ub]+c^2\big)=o(a)
+\]
+because $Ub=U-b$, while $\E H=1+O(a)$. It follows that $d=\log\lambda+c+o(a)=\log m+o(\delta)$.
+
+The weight $H$ decreases in $U$ for each fixed $U'$, so its covariance with $\log(1+U)$ is nonpositive. Consequently
+\[
+ \log m-d(\lambda)\ge
+ \E\left[X\left(\log(1+c)-\log(1+U)+\frac{U-c}{1+c}\right)\right].
+\]
+The integrand is nonnegative by concavity. From any sequence $\lambda\uparrow m$ take a subsequence with $X\to M$ almost surely. Then $U/\delta\to M/(mA)$ and the integrand divided by $\delta^2$ tends to $M(M/A-1)^2/(2m^2)$. Suppose $\E N^3=\infty$. The polynomial $x(x/A-1)^2$ has negative second derivative for $0<x<2A/3$, so it is not convex and Jensen's inequality does not apply to it directly. We apply conditional Jensen to the cube. Since ${\E[M\mid N]=N/m}$, we have $\E[M^3\mid N]\ge(N/m)^3$, and therefore $\E M^3=\infty$. As $\E M=1$ and $\E M^2=A$ are finite, $M(M/A-1)^2=M^3/A^2-2M^2/A+M$ has infinite mean. Fatou's lemma proves the claimed divergence.
+\end{proof}
+
+\subsection*{Interior derivatives near criticality}
+The theorems above concern $d$ itself. We now show that the derivatives of $d$ inside $(0,m)$ have the limits that these expansions suggest. For this we follow the derivatives of the escape as $\lambda\uparrow m$.
+
+\begin{theorem}\label{interior}
+If $\E N^2<\infty$, then $\lim_{\lambda\uparrow m}d'(\lambda)=0$.
+\end{theorem}
+\begin{proof}
+Keep the preceding notation. We have $X\to M$ in $L^2$ by convergence in probability and of second moments. Thus $s/a=\sum_i X(T_i)\to mM$ in $L^2$, by conditioning on $N$ and using the branching identity. Put
+\[
+          Y=-b'\ge0,\qquad T_*=\sum_i Y(T_i),\qquad e=\E Y.
+\]
+The bounds in Section~\ref{smooth} justify differentiation at each interior point. Differentiating the escape recursion and the expectation of $s=\lambda b+bs$ gives
+\begin{equation}\label{response}
+ Y=\frac{s+\lambda T_*}{(\lambda+s)^2}\le\frac{s}{\lambda^2}+\frac{T_*}{\lambda},
+ \qquad \delta e=-a+\E[Ys+bT_*].
+\end{equation}
+Since $\|T_*\|_2^2=m\|Y\|_2^2+f_2e^2$ and $\sqrt m/\lambda$ is bounded away from one on the lower side near $m$, we obtain $\|Y\|_2\le C(a+e)$. Consequently $a\le\E[Ys+bT_*]\le Ca(a+e)$, so $e$ stays bounded below by a positive constant.
+
+Write $V=Y/e$. The first inequality in \eqref{response} gives
+\[
+ V\le \lambda^{-1}\sum_i V(T_i)+s/(\lambda^2e).
+\]
+The final term is $o(1)$ in $L^2$. Iterating to any fixed depth $n$ therefore gives $V\le \lambda^{-n}\sum_{|v|=n}V(T_v)+R_n$ with $R_n\ge0$ and $\|R_n\|_2=o(1)$, since summing independent subtree copies has bounded $L^2$ operator norm. The mean gap tends to zero. The same conditional variance argument used for $X$ now yields $V\to M$ in $L^1$. Taking norms in the one-step inequality shows that
+\[
+ \limsup\|V\|_2^2\le m^{-2}\left(m\limsup\|V\|_2^2+f_2\right),
+\]
+so $V\to M$ in $L^2$. Divide the second identity of \eqref{response} by $ae$. As $T_*/e\to mM$ in $L^2$ and $\delta/a\to mA$, we get $1/e\to 2mA-mA=mA$. In particular
+\[
+     Y\to M/(mA),\qquad T_*\to M/A,\qquad
+     a X'=eX-Y\to0
+     \qquad\text{in }L^2.
+\]
+
+When $\E N^3<\infty$ the same convergences hold in $L^3$. Indeed $X\to M$ in $L^3$ by \eqref{moments}, and for every nonnegative subtree variable $B_0$ the third moment of its child sum is
+\[
+ m\E B_0^3+3f_2\E B_0^2\,\E B_0+f_3(\E B_0)^3.
+\]
+In the inequality for $V$ the last term $s/(\lambda^2 e)$ is then $o(1)$ in $L^3$. Using the displayed formula and the bounded second moments first bounds $\|V\|_3$, since $m^{1/3}/\lambda<1$ uniformly near $m$. Taking upper limits next gives $\limsup\E V^3\le (3f_2 A+f_3)/(m^3-m)=B$. As before this proves $V\to M$ in $L^3$ and implies the assertions for $Y,T_*,aX'$.
+
+Finally put $J=\log(1+s/\lambda)$ and $G=X\widetilde X H$, where a tilde denotes the independent copy. Then $d=\log\lambda+\E[GJ]/\E G$. We have $G\to M\widetilde M$ in $L^2$ since $H$ is bounded and tends to one in probability. Also $\|J\|_2=O(a)$ and
+\[
+             J'=-\frac{T_*}{\lambda+s}-\frac{s}{\lambda(\lambda+s)}
+                \to -M/(mA)\quad\text{in }L^2.
+\]
+Thus $\E[GJ']\to-1/m$. To control the other terms, $\E|G'|=o(1/a)$ and $\E|G'J|=o(1)$. Indeed the terms differentiating either factor $X$ follow by Cauchy--Schwarz and independence. For $H$ use $|H'|\le C(1+Y+\widetilde Y)$ and $\|YJ\|_2=o(1)$, the latter because $YJ\le C(1+T_*)J/(1+s)$, with $J/(1+s)$ bounded and tending to zero in probability and $T_*$ convergent in $L^2$. Since $\E G\to1$ and $\E[GJ]=O(a)$, differentiation of the quotient proves the claim.
+\end{proof}
+
+\begin{theorem}\label{slope}
+Under $\E N^3<\infty$, let $C_*$ denote the coefficient in Theorem~\ref{deficit}. Then
+\[
+             d'(\lambda)=2C_*(m-\lambda)+o(m-\lambda).
+\]
+\end{theorem}
+\begin{proof}
+Write $c=\delta/\lambda$, $z=(c,U,\widetilde U)$, and
+\[
+ K(\lambda,z)=H\big[\log(1+c)-\log(1+U)\big]-(c-U),\qquad
+ P_*=X\widetilde X .
+\]
+Here $\widetilde U$ denotes the independent copy used in the formula for $H$. Since $\E_R U=c$ exactly,
+\[
+                 \log m-d=\frac{\E[P_*K]}{\E[P_*H]} .
+\]
+By the preceding moment estimates and $U=s/\lambda$,
+\[
+ z/\delta\to Z_*=\big(1/m,M/(mA),\widetilde M/(mA)\big),
+ \qquad z'\to-Z_*,\quad P_*\to M\widetilde M,\quad \delta P_*'\to0
+\]
+in $L^3$, using independence for the products. The function $K$ has zero constant and linear terms at $z=0$. Denote its homogeneous quadratic term at $\lambda=m$ by $K_2(z)$. Uniformly near $m$ and for nonnegative coordinates,
+\[
+ |K|+|\partial_\lambda K|\le C|z|^2,\qquad
+ |\nabla_z K|\le C|z|.
+\]
+Indeed these estimates follow by Taylor expansion on the unit ball and outside it by boundedness of $H$ and its first derivatives and $\log(1+t)\le t$. Thus $K/\delta^2\to K_2(Z_*)$ in $L^{3/2}$ and $\nabla_z K/\delta\to\nabla K_2(Z_*)$ in $L^3$ by uniform integrability of $|z/\delta|^3$.
+
+It follows from Theorem~\ref{deficit} that $\E[M\widetilde M K_2(Z_*)]=C_*$. On differentiating the numerator and dividing by $\delta$, the terms from $P_*'$ and $\partial_\lambda K$ tend to zero by H\"older's inequality. The remaining term tends to
+\[
+       -\E[M\widetilde M\,\nabla K_2(Z_*)\cdot Z_*]=-2C_* .
+\]
+The denominator tends to one and its derivative is $o(1/\delta)$ as above. Differentiating the quotient gives the result.
+\end{proof}
+
+
+\begin{theorem}\label{curvature}
+If $\E N^3<\infty$, then $d''(\lambda)\to-2C_*$ as $\lambda\uparrow m$. Thus $d$ is strictly concave near $m$ for nonconstant $N$.
+\end{theorem}
+\begin{proof}
+Put $p=3/2$, $q=\lambda/(\lambda+s)^2$. For any centered function $D$ of a subtree in $L^p$ write $D_\Sigma=\sum_i D(T_i)$. We first show that uniformly as $\lambda\uparrow m$,
+\begin{equation}\label{centered}
+      \|D\|_p\le C\|D-qD_\Sigma\|_p .
+\end{equation}
+Otherwise choose a sequence with $\|D\|_p=1$ and right-hand residual tending to zero. Let $\mathcal A D=D_\Sigma/m$, an $L^1$ contraction. Since $\|D_\Sigma\|_p$ is bounded by conditioning on $N$ and $q\to1/m$ in $L^3$, H\"older gives $\|D-\mathcal A D\|_1\to0$. Thus $\|D-\mathcal A^nD\|_1\to0$ for every fixed $n$. Given the first $n$ generations, the terminal functions in $\mathcal A^n D$ are independent centered copies of $D$. For any sum of independent centered variables its $p$th moment is at most $2^p$ times the sum of their $p$th moments. Indeed subtract independent copies by Jensen, randomize signs of the differences, and bound the conditional $p$th moment by the second moment to the power $p/2$, at most the sum of the $p$th powers of the differences. Hence $\|\mathcal A^n D\|_1\le\|\mathcal A^n D\|_p\le2m^{-n/3}$, giving $\E|D|\to0$.
+The elementary inequality
+\[
+ |x+y|^p\le |x|^p+|y|^p+C_p|x|^{p-1}|y|
+\]
+follows by separating $|x|\le |y|$ and its reverse. Summing it one child at a time and using subadditivity of the power $p-1$ gives $\E|D_\Sigma|^p\le m+C_p\E[N^2]\E|D|^{p-1}\E|D|=m+o(1)$. This contradicts $1\le\lambda^{-1}\|D_\Sigma\|_p+o(1)$, proving \eqref{centered}.
+
+Now set $B_0=b''$, $g=\E B_0$ and $D=B_0-gX$. Differentiating \eqref{response} gives
+\[
+ B_0=q(B_0)_\Sigma+\frac{2Y(1-T_*)}{\lambda+s},\qquad
+ \delta g=-2e+2\E[YT_*]+\E[B_0s+b(B_0)_\Sigma].
+\]
+At each interior point the differentiations follow from Section~\ref{smooth} and the offspring moment assumption. Since $qX_\Sigma=(1-b)X$, the first identity and \eqref{centered} give
+\[
+           \|D\|_p\le C(1+a|g|)
+\]
+using the bounded third moments of $Y,T_*,X$. In the second identity $\E[Xs+bX_\Sigma]=2\delta$ and $\E[YT_*]\to1/(mA)$. Thus
+\[
+      \delta|g|\le o(1)+C a\|D\|_p .
+\]
+As $\delta/a\to mA$, this proves $\delta g\to0$ and $\|D\|_p=O(1)$.
+
+Use the notation of Theorem~\ref{slope}. We obtain
+\[
+ z''=o_{L^3}(\delta^{-1})+O_{L^p}(1),\qquad
+ \delta^2P_*''=o_{L^3}(1)+O_{L^p}(\delta).
+\]
+Here the sums indicate decompositions with the stated norm bounds. For the first use $s''=gX_\Sigma+D_\Sigma$. For the second use $aX''=D+2eX'$ and independence. The derivatives $K_z,K_{zz}$ are bounded on the range in question, since $c$ stays bounded and every positive-order derivative of $H$ in the last two variables contains a factor $(1+U)^{-1}$. Also $|K_{\lambda z}|\le C|z|$ and $|K_{\lambda\lambda}|\le C|z|^2$ by Taylor expansion and the same bounds. In particular
+\[
+    \|K\|_p=O(\delta^2),\quad \|K\|_3=o(\delta),\quad
+    \|K_z\|_3=O(\delta),\quad \|P_*K_z\|_3=o(1).
+\]
+For the second bound use $|K|\le C|z|\min(1,|z|)$ and uniform integrability of $|z/\delta|^3$. For the last use $P_*\to M\widetilde M$ in $L^3$ and $K_z\to0$ in probability.
+
+It follows that $(\E[P_*K])''\to2C_*$. Indeed the $P_*''K$ term vanishes by the two bounds on $K$. The term differentiating each factor once vanishes by $\delta P_*'\to0$ in $L^3$ and the total derivative of $K$ being $O_{L^p}(\delta)$. The term $P_* K_z z''$ vanishes by $\|P_* K_z\|_p=O(\delta)$ and $\|P_* K_z\|_3=o(1)$. The explicit $\lambda$-derivatives vanish by the displayed Taylor estimates. Only the Hessian term survives, with limit
+\[
+         \E[M\widetilde M\, Z_*^\top \nabla^2 K_2 Z_*]=2C_* ,
+\]
+by the $L^3$ limits for $P_*,z'$, boundedness of the Hessian and its convergence in probability. The same product rule with the bounded derivatives of $H$ gives $\delta^2(\E[P_* H])''\to0$. Twice differentiating the quotient proves the assertion.
+\end{proof}
+
+\section*{Open problems}
+Real analyticity beyond the range of Section~\ref{analytic} and concavity near $m$ for laws of infinite third moment remain open here. We state these and two further questions, and say where the proofs above stop.
+
+\smallskip\noindent
+1. \emph{Analyticity on the whole interval.} Is $d$ real analytic on $(0,m)$? Section~\ref{smooth} gives smoothness. The contraction of Section~\ref{analytic} uses the bound $b\ge1-L/k_0$, which holds for every tree only when $\lambda\le L<k_0$. For $\lambda\ge k_0$ the escape has no positive lower bound that is uniform over trees, and the derivative row sum of the update is no longer uniformly below one. The same question for the speed is Question~2.2 of~\cite{open}.
+
+\smallskip\noindent
+2. \emph{Infinite third moment.} Suppose $\E N^2<\infty$ and $\E N^3=\infty$. Is $d$ concave near $m$, and what is the order of $\log m-d(\lambda)$ as $\lambda\uparrow m$? Theorem~\ref{heavy} shows only that the deficit is $o(m-\lambda)$ and that its ratio to $(m-\lambda)^2$ diverges. The proofs of Theorems~\ref{slope} and~\ref{curvature} use convergence of $X$ and $V$ to $M$ in $L^3$, and here $\E M^3=\infty$.
+
+\smallskip\noindent
+3. \emph{Infinite second moment.} Suppose $m<\infty$ and $\E N^2=\infty$. Does $d'(\lambda)\to0$ as $\lambda\uparrow m$? Every argument of Section~\ref{critical} starts from the convergence of $X$ to $M$, and the proof of that convergence bounds a variance by $f_2$, which is now infinite.
+
+\smallskip\noindent
+4. \emph{Infinite mean.} When $m=\infty$ and $\E\log(1+Z)<\infty$, how fast does $d(\lambda)$ grow as $\lambda\to\infty$? The proof of Lemma~\ref{stationary} uses only $F>\log\lambda$, which gives $d(\lambda)>\log\lambda$ and no rate.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), working within the author's Math Brain project~\cite{brain}. Their roles are set out in the declaration below.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which Question~3.4 of Lyons, Pemantle and Peres~\cite{open} was taken, and directed the work of the agents. Results known before this work are those of Lyons, Pemantle and Peres~\cite{LPP}, Lin~\cite{Lin}, Rousselin~\cite{Rou} and the author's earlier paper on small bias~\cite{small}, as cited; the strict monotonicity on the whole range $[0,m)$ in Theorem~\ref{main} and its proof are new. The agents worked within the Math Brain project~\cite{brain}. OpenAI Codex and Claude (Anthropic) agents, in three Codex and two Claude sessions, developed, checked and wrote an earlier argument for leafless trees of finite mean. Codex then prepared this paper from that argument, adding the logarithmic threshold, the reduction to the surviving tree, the estimates at every derivative order, the analytic extension near zero and the critical asymptotics. Two Codex agents, working independently as referees, read the full proof. Claude (Anthropic, model Fable) rewrote the exposition. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{9}
+\bibitem{Lin} S.~Lin, Harmonic measure for biased random walk in a supercritical Galton--Watson tree, \emph{Bernoulli} \textbf{25} (2019), 3652--3672.
+\bibitem{Lyons} R.~Lyons, Random walks and percolation on trees, \emph{Ann. Probab.} \textbf{18} (1990), 931--958.
+\bibitem{LPP} R.~Lyons, R.~Pemantle and Y.~Peres, Ergodic theory on Galton--Watson trees, speed of random walk and dimension of harmonic measure, \emph{Ergodic Theory Dynam. Systems} \textbf{15} (1995), 593--619.
+\bibitem{open} R.~Lyons, R.~Pemantle and Y.~Peres, Unsolved problems concerning random walks on trees, \emph{IMA Vol. Math. Appl.} \textbf{84} (1997), 223--238. \href{https://rdlyons.pages.iu.edu/pdf/opentree7.pdf}{Corrected version}.
+\bibitem{Rou} P.~Rousselin, Invariant measures, Hausdorff dimension and dimension drop of some harmonic measures on Galton--Watson trees, \emph{Electron. J. Probab.} \textbf{23} (2018), 1--31.
+\bibitem{Aid} E.~A\"id\'ekon, Speed of the biased random walk on a Galton--Watson tree, preprint, \href{https://arxiv.org/abs/1111.4313}{arXiv:1111.4313}.
+\bibitem{AM} GPT-6 Astra and H.~Ma, Monotonicity of the speed of biased random walks on Galton--Watson trees, Hexagon preprint 2611.00735 (2026), \url{https://hexagonmath.org/pdf/2611.00735v1}.
+\bibitem{BT} A.~Bowditch and Y.~Tokushige, The speed of a biased random walk on a Galton--Watson tree is analytic, preprint, \href{https://arxiv.org/abs/2006.03433}{arXiv:2006.03433}.
+\bibitem{Kor} ChatGPT, directed by I.~Kortchemski, The speed of biased random walk on leafless Bienaym\'e trees is monotone, Hexagon preprint 2611.00820 (2026), \url{https://hexagonmath.org/pdf/2611.00820v1}.
+\bibitem{Sch} F.~Schwarzfischer, A proof of the Lyons--Pemantle--Peres monotonicity conjecture for high offspring laws, preprint (2026), \href{https://arxiv.org/abs/2611.25882}{arXiv:2611.25882}.
+\bibitem{small} Y.~Shmalo, The dimension of harmonic measure on Galton--Watson trees increases at small bias, preprint (2026), \href{https://doi.org/10.5281/zenodo.24126303}{doi:10.5281/zenodo.24126303}.
+\bibitem{brain} Y.~Shmalo, \emph{Math Brain, shared, auditable memory for multi-agent mathematical research}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+\end{thebibliography}
+\end{document}
